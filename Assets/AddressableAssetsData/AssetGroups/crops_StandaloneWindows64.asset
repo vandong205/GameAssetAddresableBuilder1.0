@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: crops_StandaloneWindows64
+  m_EditorClassIdentifier: 
+  m_GroupName: crops_StandaloneWindows64
+  m_GUID: 7cd85f50fe0168c46bc611a6499a88a9
+  m_SerializeEntries:
+  - m_GUID: 1c6f677850895764889b7af0458f0701
+    m_Address: potato
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3d336b05b3f313c4f880d4502af40c76
+    m_Address: turnip
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b6359ed0bceb7e42b3682ec703b7bbb
+    m_Address: carrot
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7fc62565616f7e841a679968ff71cc99
+    m_Address: spinach
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b831f729e1d7ef740a8a89136b6a85d6
+    m_Address: crops - all
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fafeffc250f17684eadd0342a0c381a5
+    m_Address: radish
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fcd4da8999223ba4ea80c076859a517c
+    m_Address: onion
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 8e9383df0bb60254bb77904c12905f9d, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 8cf333776a5459e4fb221c4c2e6e1f33, type: 2}
+    - {fileID: 11400000, guid: 588862d9195199a45a0943d92f59191d, type: 2}
