@@ -13,7 +13,7 @@ public class AddressablesFolderBuilder : EditorWindow
     private bool buildAndroid = false;
     private bool buildIOS = false;
 
-    [MenuItem("Addressables/Build From Folder (Custom Output + Platform)")]
+    [MenuItem("Addressables/Build From Selected Folder")]
     public static void ShowWindow()
     {
         GetWindow<AddressablesFolderBuilder>("Build Addressables").Show();
@@ -23,30 +23,20 @@ public class AddressablesFolderBuilder : EditorWindow
     {
         GUILayout.Label("Build Addressables From Selected Folder", EditorStyles.boldLabel);
 
-        // Source folder
-        GUILayout.Label("Source folder (Assets/...):", EditorStyles.label);
-        EditorGUILayout.BeginHorizontal();
-        selectedFolderPath = EditorGUILayout.TextField(selectedFolderPath);
-        if (GUILayout.Button("Browse", GUILayout.Width(60)))
+        // Auto detect folder user clicked in Project
+        if (Selection.activeObject != null)
         {
-            string path = EditorUtility.OpenFolderPanel("Select Source Folder", Application.dataPath, "");
-            if (!string.IsNullOrEmpty(path) && path.StartsWith(Application.dataPath))
-                selectedFolderPath = "Assets" + path.Substring(Application.dataPath.Length);
+            string assetPath = AssetDatabase.GetAssetPath(Selection.activeObject);
+            if (AssetDatabase.IsValidFolder(assetPath))
+                selectedFolderPath = assetPath;
         }
-        EditorGUILayout.EndHorizontal();
+
+        GUILayout.Label("Source folder (auto-selected): " + selectedFolderPath, EditorStyles.label);
 
         // Output folder
         GUILayout.Space(10);
         GUILayout.Label("Output folder for .bundle files:", EditorStyles.label);
-        EditorGUILayout.BeginHorizontal();
         outputFolderPath = EditorGUILayout.TextField(outputFolderPath);
-        if (GUILayout.Button("Browse", GUILayout.Width(60)))
-        {
-            string path = EditorUtility.OpenFolderPanel("Select Output Folder", Application.dataPath, "");
-            if (!string.IsNullOrEmpty(path))
-                outputFolderPath = path;
-        }
-        EditorGUILayout.EndHorizontal();
 
         // Platform selection
         GUILayout.Space(10);
@@ -110,15 +100,19 @@ public class AddressablesFolderBuilder : EditorWindow
                 Directory.CreateDirectory(platformOut);
         }
 
-        // Add assets from folder
+        // Add assets from folder (only .txt, .json, .xml + mọi file asset hợp lệ khác)
         string[] assetGUIDs = AssetDatabase.FindAssets("", new[] { folderPath });
         foreach (string guid in assetGUIDs)
         {
             string assetPath = AssetDatabase.GUIDToAssetPath(guid);
             if (Directory.Exists(assetPath)) continue;
 
-            var entry = settings.CreateOrMoveEntry(guid, group);
-            entry.SetAddress(Path.GetFileNameWithoutExtension(assetPath));
+            // Lọc file cần thiết
+            if (assetPath.EndsWith(".txt") || assetPath.EndsWith(".json") || assetPath.EndsWith(".xml") || assetPath.EndsWith(".asset") || assetPath.EndsWith(".prefab") || assetPath.EndsWith(".png") || assetPath.EndsWith(".jpg") || assetPath.EndsWith(".mat"))
+            {
+                var entry = settings.CreateOrMoveEntry(guid, group);
+                entry.SetAddress(Path.GetFileNameWithoutExtension(assetPath));
+            }
         }
 
         // Build for the selected platform
@@ -126,4 +120,3 @@ public class AddressablesFolderBuilder : EditorWindow
         Debug.Log($"✅ Built Addressables for {target}, bundles located at: {outputPath}/{target}");
     }
 }
-
